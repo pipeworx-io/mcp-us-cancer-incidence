@@ -1,0 +1,33 @@
+{
+  "name": "@pipeworx/mcp-us-cancer-incidence",
+  "version": "0.1.0",
+  "description": "US cancer incidence.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./tools.json": "./tools.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "mcp-us-cancer-incidence": "bin/cli.js"
+  },
+  "files": ["bin/", "lib/", "tools.json", "server.json"],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "pipeworx", "us-cancer-incidence"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pipeworx-io/mcp-us-cancer-incidence.git"
+  },
+  "mcpName": "io.github.pipeworx-io/us-cancer-incidence",
+  "pipeworx": {
+    "mode": "gateway",
+    "slug": "us-cancer-incidence",
+    "gatewaySlug": "us-cancer-incidence",
+    "sourceHash": "v1-42537f95ccba09805e6fa00de535045350e4db83989038be6678501d1aa2ea42",
+    "sourceCommit": "8acd31c641b9e2cfcb87ba8fe597e54082bd89cc"
+  }
+}

@@ -1,0 +1,75 @@
+[
+  {
+    "name": "cancer_sites",
+    "description": "List the cancer sites, race/ethnicity groups, sexes, age groups and stages that cancer_incidence accepts, with the code each one maps to. Sourced from the National Cancer Institute and CDC, State Cancer Profiles.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "cancer_incidence",
+    "description": "US cancer incidence from the National Cancer Institute and CDC, State Cancer Profiles (SEER and NPCR registries): the age-adjusted rate per 100,000 with 95% confidence interval, average annual case count and recent 5-year trend. Returns the US row first, then every state (default) or, with a state given, every county in that state. Pick a cancer site (all, lung, esophagus, breast, prostate, colorectal, ...), and optionally race, sex, age and stage. Example: all sites, US, 2019-2023 is 453.4 per 100,000 with 1,872,272 average annual cases. Use area to pull one state or county out of the list. Mortality, survival and screening are not covered.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cancer": {
+          "type": "string",
+          "description": "Cancer site: a name such as \"all\", \"lung\", \"esophagus\", \"breast\", \"prostate\", \"colorectal\", \"pancreas\", or a 3-digit site code. Default \"all\". See cancer_sites."
+        },
+        "state": {
+          "type": "string",
+          "description": "State name, 2-letter abbreviation or 2-digit FIPS. When given, rows are the counties of that state (plus the state and US rows). Omit for the state-by-state table."
+        },
+        "area": {
+          "type": "string",
+          "description": "Only return rows whose name contains this text, e.g. \"Harris\" or \"Kentucky\". The US row is always kept."
+        },
+        "race": {
+          "type": "string",
+          "enum": [
+            "all",
+            "white",
+            "black",
+            "aian",
+            "api",
+            "hispanic"
+          ],
+          "description": "Race/ethnicity group (default all)."
+        },
+        "sex": {
+          "type": "string",
+          "enum": [
+            "both",
+            "male",
+            "female"
+          ],
+          "description": "Sex (default both)."
+        },
+        "age": {
+          "type": "string",
+          "enum": [
+            "all",
+            "under-50",
+            "50-plus",
+            "under-65",
+            "65-plus"
+          ],
+          "description": "Age group (default all)."
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "all",
+            "late"
+          ],
+          "description": "Stage at diagnosis: all stages, or late (regional and distant). Default all."
+        },
+        "limit": {
+          "type": "number",
+          "description": "Max area rows returned after the US row (default 60, max 400). Rows are in descending rate order."
+        }
+      }
+    }
+  }
+]
